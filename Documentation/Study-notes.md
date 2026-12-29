@@ -36,3 +36,14 @@ disp(e.rows(:,{'User','TrueLag','EstimatedLag','KnownErrors','EstimatedErrors'})
 | 3 | 15 | 15 | 320 | 320 |
 
 Across all 100 frames at this setting, the receiver missed user 2 in frame 14, user 1 in frame 18 and user 3 in frame 78. Those three decisions added 110, 119 and 175 errors respectively. The total of 404 matches the difference between 98,861 and 98,457 errors in [ber.csv](../Reference/Cellular/ber.csv).
+
+## Compare experiments on the same basis
+
+- **Chip SNR** compares the measured composite chip power with the noise power. **Eb/N0** uses the energy per information bit. Check the horizontal axis before comparing curves across modules.
+- **Known timing** and **estimated timing** use the same received samples within a trial. Different pilot lengths can use different noise samples.
+- **Frame acquisition** requires correct timing for all three users. **BER** counts individual bit decisions. At 0 dB the 128-symbol receiver acquired all 100 frames and still had a BER of 0.07975.
+- **Carrier selection** fixes a carrier for each link-budget calculation. Frequency hopping changes carrier according to a schedule within a transmission. FHSS was part of the course background and is outside the implemented chain.
+
+## Files worth opening
+
+[Frame layout](../Source/Cellular/cdma_format.m) · [Receiver](../Source/Cellular/cdma_receive.m) · [Frame-user trials](../Reference/Cellular/trials.csv) · [RF numerical reproduction](RF_REPRODUCTION.md)
