@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CDMA project guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163148;background:#f3f6fa;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1230px;padding:35px 4%;margin:auto}a{color:#0a507f}b{font-weight:650}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c9d5df;padding:0 0 22px}h1,h2,p{margin:0}h1{letter-spacing:-.9px;font-size:clamp(25px,3vw,36px)}
+.label{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#007061}
+header a,button{background:white;display:inline-block;border-radius:6px;border:1px solid #c5d2dd;font:600 14px "Segoe UI",sans-serif;text-decoration:none;color:#153654;padding:10px 15px;cursor:pointer}
+header a:first-child{color:white;background:#143651;border-color:#143651}button:hover,header a:hover{background:#e0edf7;color:#0a3458}
+.instructions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:24px 0 30px}.instructions h2{font-size:17px;margin-bottom:5px}
+.instructions p{font-size:15px;color:#475c70}code{font:600 14px Consolas,monospace;color:#174866}
+.gallery{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid #d6dfe6;border-radius:12px;overflow:hidden;background:white}
+aside{border-right:1px solid #d6dfe6}aside h2{font-size:18px;padding:18px 20px 10px}#library{overflow:auto;height:550px;padding:0 10px 15px}
+#library button{display:flex;text-align:left;border:none;font-weight:500;width:100%;gap:10px;line-height:1.4;padding:10px 11px}
+#library button span{color:#697e91;font-variant-numeric:tabular-nums}#library button[aria-pressed="true"]{background:#dceeea;color:#07574f;font-weight:650}
+#library .label{padding:14px 10px 4px;font-size:11px}article{padding:20px 25px;min-width:0}article h2{font-size:21px;line-height:1.3;margin-top:4px}
+#view{display:flex;justify-content:center;align-items:center;height:458px;padding:14px 0}#chart{max-height:100%;max-width:100%;object-fit:contain}
+.row{font-size:14px}footer{padding:22px 0;font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:800px){.instructions,.gallery{grid-template-columns:1fr}.instructions{gap:12px}article{grid-row:1;padding:16px}#view{height:auto;min-height:150px}#library{height:240px}aside{border-top:1px solid #d6dfe6;border-right:0}}
+</style></head>
+<body><main><header><div><div class="label">Mobile communication &nbsp; / &nbsp; Project guide</div>
+<h1>Hybrid Walsh–Gold CDMA</h1></div><nav><a href="Reports/CDMA_Report.pdf">Read report (PDF)</a></nav></header>
+<section class="instructions"><div><h2>1 &nbsp; Open the launcher</h2><p>Double-click <code>Start CDMA.cmd</code> on Windows, or open <code>START_CDMA.m</code> in MATLAB and press Run.</p></div>
+<div><h2>2 &nbsp; Choose a simulation</h2><p>Use <b>Quick check</b> for all six clean links. Choose <b>Cellular bands</b> for Chapter 9 or <b>Full project</b> for all experiments.</p></div>
+<div><h2>3 &nbsp; Inspect your results</h2><p>Each run opens its own <code>Results.html</code> and saves data in <b>Runs</b>. The plots below come from the report.</p></div></section>
+<section class="gallery"><aside><h2>Saved report plots</h2><div id="library"></div></aside>
+<article><div id="where" class="label"></div><h2 id="heading"></h2>
+<a id="view" target="_blank" rel="noopener"><img id="chart" alt=""></a>
+<div class="row"><nav><button id="previous">← Previous</button><button id="next">Next →</button></nav>
+<a id="page">Read in report</a><a id="png" target="_blank" rel="noopener">Full-size plot ↗</a></div></article></section>
+<footer><a href="README.txt">All MATLAB commands</a><a href="Reference/Cellular/acquisition.csv">Acquisition data</a><a href="Reference/Cellular/ber.csv">BER data</a><a href="Reference/Cellular/regression.csv">Regression checks</a><a href="Reference/Cellular/MATLAB_full_run.txt">Cellular run log</a></footer>
+</main><script>
+const data=[{"n": 3, "title": "Walsh at 16 kHz", "page": 14, "path": "Source/Passband/Report_Plots/Figure_03_Walsh_Passband.png", "group": "Passband"}, {"n": 4, "title": "Hybrid at 248 kHz", "page": 15, "path": "Source/Passband/Report_Plots/Figure_04_Hybrid_Walsh_Gold_Passband.png", "group": "Passband"}, {"n": 5, "title": "Walsh BER and theory", "page": 20, "path": "Source/Baseband/CDMA%20Baseband%20Walash%20Code/Member_5_Receiver/Results/Performance_Analysis/BER_Simulation_vs_Theory_EbN0.png", "group": "Baselines"}, {"n": 6, "title": "M-sequence timing acquisition", "page": 21, "path": "Source/Baseband/MSequence_CDMA_Organized_FIXED/MSequence_CDMA_Organized/Results/MSequence_Acquisition_Metric.png", "group": "Baselines"}, {"n": 7, "title": "Gold BER by spreading length", "page": 22, "path": "Source/Baseband/Gold_CDMA_Submission_Candidate/Gold_CDMA/Results/Gold_Equal_EbN0_BER.png", "group": "Baselines"}, {"n": 8, "title": "Gold payload recovery", "page": 23, "path": "Source/Baseband/Gold_CDMA_Submission_Candidate/Gold_CDMA/Results/Gold_Stage12_EndToEnd_BER.png", "group": "Baselines"}, {"n": 9, "title": "Hybrid transmitter", "page": 24, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase2_Hybrid_Transmitter/Results/Hybrid_TX_H3.png", "group": "Hybrid"}, {"n": 10, "title": "Hybrid BER and coherent BPSK", "page": 25, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase4_AWGN_MAI/Results/Hybrid_AWGN_BER.png", "group": "Hybrid"}, {"n": 11, "title": "Three spreading architectures", "page": 26, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase5_Walsh_Gold_Hybrid_Comparison/Results/Phase5_BER_GoldLength_31.png", "group": "Hybrid"}, {"n": 12, "title": "Asynchronous users at 5 dB", "page": 28, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase6_Asynchronous_Walsh_Gold_Hybrid_AddOn/Results/Phase6_Asynchronous_AWGN_BER.png", "group": "Hybrid"}, {"n": 13, "title": "Pilot correlation search", "page": 29, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase7_Timing_Acquisition_Stage1/Results/Phase7_Timing_Correlation_Search.png", "group": "Hybrid"}, {"n": 14, "title": "Acquisition by user", "page": 30, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase7_Timing_Acquisition_Stage3_AWGN/Results/Phase7_Stage3_Acquisition_Probability.png", "group": "Hybrid"}, {"n": 15, "title": "Pilot length and acquisition", "page": 31, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase7_Timing_Acquisition_Stage4_PilotLength/Results/Phase7_Stage4_AllUser_Acquisition.png", "group": "Hybrid"}, {"n": 16, "title": "Perfect and estimated timing", "page": 32, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase7_Timing_Acquisition_Stage5_EndToEnd/Results/Phase7_Stage5_Perfect_vs_Estimated_BER.png", "group": "Hybrid"}, {"n": 17, "title": "Cellular RF and transmit spectra", "page": 39, "path": "Reference/Cellular/01_RF_and_spectra.png", "group": "Cellular bands"}, {"n": 18, "title": "Aligned BER over distance", "page": 42, "path": "Reference/Cellular/02_Aligned_BER.png", "group": "Cellular bands"}, {"n": 19, "title": "Acquisition over distance", "page": 43, "path": "Reference/Cellular/03_Hybrid_timing.png", "group": "Cellular bands"}, {"n": 20, "title": "Frame and guard boundaries", "page": 46, "path": "Reference/Cellular/04_Frame_and_guard.png", "group": "Cellular bands"}, {"n": 21, "title": "Why user 2 missed its delay", "page": 48, "path": "Reference/Cellular/05_Pilot_correlations.png", "group": "Cellular bands"}, {"n": 22, "title": "Acquisition and payload BER", "page": 49, "path": "Reference/Cellular/06_Acquisition_and_BER.png", "group": "Cellular bands"}, {"n": 23, "title": "Gold pilot length and success", "page": 59, "path": "Source/Baseband/Gold_CDMA_Submission_Candidate/Gold_CDMA/Results/Gold_Pilot_Statistical_Success.png", "group": "Baselines"}, {"n": 24, "title": "Gold BER and user load", "page": 60, "path": "Source/Baseband/Gold_CDMA_Submission_Candidate/Gold_CDMA/Results/Gold_Active_User_Load_BER.png", "group": "Baselines"}, {"n": 25, "title": "Periodic correlation", "page": 60, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase5_Walsh_Gold_Hybrid_Comparison/Results/Phase5_Periodic_Correlation.png", "group": "Hybrid"}, {"n": 26, "title": "Hybrid receiver", "page": 61, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase3_Hybrid_Receiver/Results/Hybrid_RX_H3.png", "group": "Hybrid"}, {"n": 27, "title": "Hybrid BER and user load", "page": 61, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase4_AWGN_MAI/Results/Hybrid_Active_User_Load_BER.png", "group": "Hybrid"}, {"n": 28, "title": "Timing error and pilot length", "page": 62, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase7_Timing_Acquisition_Stage4_PilotLength/Results/Phase7_Stage4_Mean_Timing_RMSE.png", "group": "Hybrid"}, {"n": 29, "title": "BER after correct acquisition", "page": 62, "path": "Source/Baseband/Hybrid_Walsh_Gold/Phase7_Timing_Acquisition_Stage5_EndToEnd/Results/Phase7_Stage5_Conditional_BER.png", "group": "Hybrid"}];
+const el=id=>document.getElementById(id);
+let current;
+const list=[],buttons=[];
+for(const group of ['Cellular bands','Passband','Baselines','Hybrid']){
+ const label=document.createElement('div');label.className='label';label.textContent=group;el('library').append(label);
+ for(const d of data.filter(x=>x.group===group)){
+ const index=list.length; list.push(d);const button=document.createElement('button');
+ const num=document.createElement('span');num.textContent=String(d.n).padStart(2,'0');
+ button.append(num,document.createTextNode(d.title));button.onclick=()=>show(index);buttons.push(button);el('library').append(button);
+ }}
+function show(i){current=(i+list.length)%list.length;const d=list[current];
+ el('where').textContent=d.group+'  /  Figure '+d.n+' of 29';
+ el('heading').textContent=d.title;el('chart').src=d.path;el('chart').alt=d.title;
+ el('png').href=d.path;el('view').href=d.path;el('page').href='Reports/CDMA_Report.pdf#page='+d.page;
+ el('page').textContent='Report page '+d.page;
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===current)));
+ const active=buttons[current], a=active.getBoundingClientRect(), p=el('library').getBoundingClientRect();
+ if(a.top<p.top||a.bottom>p.bottom)el('library').scrollTop+=a.top-p.top-50;
+}
+el('previous').onclick=()=>show(current-1);el('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1);});
+show(3);
+</script></body></html>

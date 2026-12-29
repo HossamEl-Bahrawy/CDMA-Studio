@@ -1,0 +1,94 @@
+[Warning: Function j has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+MATLAB 24.1.0.2537033 (R2024a), mode = frames, folder = <add-on>\Continuous_Results_004
+Three users | 2 frames | 1000 bits/user/frame | 1000 bit/s/user
+Fixed carriers: 1842.500 MHz (B3) and 3500.010 MHz (n78)
+      Band      CarrierMHz    DistanceM    PathLossDB    RxPerUserDBm    EbN0dB     MaxDopplerHz
+    ________    __________    _________    __________    ____________    _______    ____________
+
+    "LTE B3"      1842.5        1000         136.09        -136.09        2.8824       51.216   
+    "NR n78"        3500        1000         141.67        -141.67       -2.6909        97.29   
+
+
+TEST 1   Complete frames and absolute one-based chip indices
+P=128  tx=3x139896  pilot 1..15872  guard 15873..15896  data 15897..139896  capture 1x139920
+P=256  tx=3x155768  pilot 1..31744  guard 31745..31768  data 31769..155768  capture 1x155792
+    PilotSymbols    User    Delay    PilotFirst    PilotLast    GuardFirst    GuardLast    DataFirst     DataLast 
+    ____________    ____    _____    __________    _________    __________    _________    _________    __________
+
+        128          1        0           1          15872        15873         15896        15897       1.399e+05
+        128          2        7           8          15879        15880         15903        15904       1.399e+05
+        128          3       15          16          15887        15888         15911        15912      1.3991e+05
+        256          1        0           1          31744        31745         31768        31769      1.5577e+05
+        256          2        7           8          31751        31752         31775        31776      1.5578e+05
+        256          3       15          16          31759        31760         31783        31784      1.5578e+05
+
+TEST 1 completed. Order, lengths, chip values and all 25 candidate windows verified.
+
+TEST 2   Noiseless recovery
+P=128 K=1 tau=15 estimated=15 errors=0/1000, clean interval=24 chips
+P=128 K=1 tau=24 estimated=24 errors=0/1000, clean interval=24 chips
+P=256 K=1 tau=15 estimated=15 errors=0/1000, clean interval=24 chips
+P=256 K=1 tau=24 estimated=24 errors=0/1000, clean interval=24 chips
+TEST 2 completed with zero errors.
+
+TEST 3   Noiseless recovery
+P=128 K=3 tau=[0 7 15] estimated=[0 7 15] errors=0/3000, clean interval=9 chips
+P=256 K=3 tau=[0 7 15] estimated=[0 7 15] errors=0/3000, clean interval=9 chips
+TEST 3 completed with zero errors.
+
+TEST 4   Full frames in real AWGN, seed 12806, 2 frames per point
+P=128 | 2 trials on each of 4 points | 139920 received chips
+P=256 | 2 trials on each of 4 points | 155792 received chips
+    PilotSymbols    EbN0dB    Frames    Variance    StdDev    MeasuredMeanSquare
+    ____________    ______    ______    ________    ______    __________________
+
+        128          -10        2           620       24.9          618.76      
+        128           -5        2        196.06     14.002          195.67      
+        128            0        2            62      7.874          61.876      
+        128            5        2        19.606     4.4279          19.567      
+        256          -10        2           620       24.9          616.13      
+        256           -5        2        196.06     14.002          194.84      
+        256            0        2            62      7.874          61.613      
+        256            5        2        19.606     4.4279          19.484      
+
+TEST 4 completed. Every data symbol had energy L before combination.
+
+TEST 5   Acquisition errors in chips
+    PilotSymbols    EbN0dB    Frames    AllCorrectFrames    AllSuccess    User1    User2    User3    Bias1    Bias2    Bias3    RMSE1    RMSE2    RMSE3    BiasAll    RMSEAll
+    ____________    ______    ______    ________________    __________    _____    _____    _____    _____    _____    _____    _____    _____    _____    _______    _______
+
+        128          -10        2              2                1           1        1        1        0        0        0        0        0        0         0          0   
+        128           -5        2              2                1           1        1        1        0        0        0        0        0        0         0          0   
+        128            0        2              2                1           1        1        1        0        0        0        0        0        0         0          0   
+        128            5        2              2                1           1        1        1        0        0        0        0        0        0         0          0   
+        256          -10        2              2                1           1        1        1        0        0        0        0        0        0         0          0   
+        256           -5        2              2                1           1        1        1        0        0        0        0        0        0         0          0   
+        256            0        2              2                1           1        1        1        0        0        0        0        0        0         0          0   
+        256            5        2              2                1           1        1        1        0        0        0        0        0        0         0          0   
+
+TEST 5 completed. User counts and joint success agree with raw decisions.
+
+TEST 6   Both receivers process exactly the same r
+    PilotSymbols    EbN0dB    Bits    KnownErrors    EstimatedErrors    KnownBER     EstimatedBER    TimingPenalty    AllCorrectFrames    JointBits    JointErrors    ConditionalBER    UserCorrectBits    UserCorrectErrors    UserConditionalBER
+    ____________    ______    ____    ___________    _______________    _________    ____________    _____________    ________________    _________    ___________    ______________    _______________    _________________    __________________
+
+        128          -10      6000       1976             1976            0.32933       0.32933            0                 2              6000          1976            0.32933            6000                1976                 0.32933     
+        128           -5      6000       1304             1304            0.21733       0.21733            0                 2              6000          1304            0.21733            6000                1304                 0.21733     
+        128            0      6000        447              447             0.0745        0.0745            0                 2              6000           447             0.0745            6000                 447                  0.0745     
+        128            5      6000         28               28          0.0046667     0.0046667            0                 2              6000            28          0.0046667            6000                  28               0.0046667     
+        256          -10      6000       1962             1962              0.327         0.327            0                 2              6000          1962              0.327            6000                1962                   0.327     
+        256           -5      6000       1269             1269             0.2115        0.2115            0                 2              6000          1269             0.2115            6000                1269                  0.2115     
+        256            0      6000        445              445           0.074167      0.074167            0                 2              6000           445           0.074167            6000                 445                0.074167     
+        256            5      6000         28               28          0.0046667     0.0046667            0                 2              6000            28          0.0046667            6000                  28               0.0046667     
+
+TEST 6 completed. Matched decisions verified whenever the relevant delay was correct.
+Short mode verified
+    EbN0dB    IsolatedBPSK    KnownUser1    KnownUser2    KnownUser3    KnownTheory
+    ______    ____________    __________    __________    __________    ___________
+
+     -10         0.32736        0.32738       0.32737       0.32739        0.32738 
+      -5         0.21323        0.21332       0.21328       0.21335        0.21332 
+       0         0.07865       0.078919      0.078784         0.079       0.078901 
+       5       0.0059539      0.0061293     0.0060414     0.0061825      0.0061177 
+
+Verified theory CSV and replayed saved full-run example.

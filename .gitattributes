@@ -1,0 +1,11 @@
+# Keep the archived inputs byte-identical across operating systems.
+* -text
+*.m diff
+*.c diff
+*.md diff
+*.csv diff
+*.mat binary
+*.fig binary
+*.mexw64 binary
+*.png binary
+*.pdf binary

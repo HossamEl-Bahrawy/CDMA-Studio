@@ -1,0 +1,11 @@
+/Runs/
+/Exports/
+/Tests/Sandbox/
+/StudioPreferences.json
+/WindowsLauncher.log
+*.asv
+*.bak
+*.autosave
+*.m~
+.DS_Store
+Thumbs.db

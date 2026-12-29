@@ -1,0 +1,139 @@
+[Warning: Function j has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+MATLAB 24.1.0.2537033 (R2024a), mode = full, folder = <add-on>\Continuous_Results_003
+Three users | 100 frames | 1000 bits/user/frame | 1000 bit/s/user
+Fixed carriers: 1842.500 MHz (B3) and 3500.010 MHz (n78)
+      Band      CarrierMHz    DistanceM    PathLossDB    RxPerUserDBm    EbN0dB     MaxDopplerHz
+    ________    __________    _________    __________    ____________    _______    ____________
+
+    "LTE B3"      1842.5        1000         136.09        -136.09        2.8824       51.216   
+    "NR n78"        3500        1000         141.67        -141.67       -2.6909        97.29   
+
+
+TEST 1   Complete frames and absolute one-based chip indices
+P=128  tx=3x139896  pilot 1..15872  guard 15873..15896  data 15897..139896  capture 1x139920
+P=256  tx=3x155768  pilot 1..31744  guard 31745..31768  data 31769..155768  capture 1x155792
+    PilotSymbols    User    Delay    PilotFirst    PilotLast    GuardFirst    GuardLast    DataFirst     DataLast 
+    ____________    ____    _____    __________    _________    __________    _________    _________    __________
+
+        128          1        0           1          15872        15873         15896        15897       1.399e+05
+        128          2        7           8          15879        15880         15903        15904       1.399e+05
+        128          3       15          16          15887        15888         15911        15912      1.3991e+05
+        256          1        0           1          31744        31745         31768        31769      1.5577e+05
+        256          2        7           8          31751        31752         31775        31776      1.5578e+05
+        256          3       15          16          31759        31760         31783        31784      1.5578e+05
+
+TEST 1 completed. Order, lengths, chip values and all 25 candidate windows verified.
+
+TEST 2   Noiseless recovery
+P=128 K=1 tau=15 estimated=15 errors=0/1000, clean interval=24 chips
+P=128 K=1 tau=24 estimated=24 errors=0/1000, clean interval=24 chips
+P=256 K=1 tau=15 estimated=15 errors=0/1000, clean interval=24 chips
+P=256 K=1 tau=24 estimated=24 errors=0/1000, clean interval=24 chips
+TEST 2 completed with zero errors.
+
+TEST 3   Noiseless recovery
+P=128 K=3 tau=[0 7 15] estimated=[0 7 15] errors=0/3000, clean interval=9 chips
+P=256 K=3 tau=[0 7 15] estimated=[0 7 15] errors=0/3000, clean interval=9 chips
+TEST 3 completed with zero errors.
+
+TEST 4   Full frames in real AWGN, seed 12806, 100 frames per point
+P=128 | 100 trials on each of 4 points | 139920 received chips
+P=256 | 100 trials on each of 4 points | 155792 received chips
+    PilotSymbols    EbN0dB    Frames    Variance    StdDev    MeasuredMeanSquare
+    ____________    ______    ______    ________    ______    __________________
+
+        128          -10       100          620       24.9          620.14      
+        128           -5       100       196.06     14.002          196.11      
+        128            0       100           62      7.874          62.014      
+        128            5       100       19.606     4.4279          19.611      
+        256          -10       100          620       24.9          620.07      
+        256           -5       100       196.06     14.002          196.08      
+        256            0       100           62      7.874          62.007      
+        256            5       100       19.606     4.4279          19.608      
+
+TEST 4 completed. Every data symbol had energy L before combination.
+
+TEST 5   Acquisition errors in chips
+    PilotSymbols    EbN0dB    Frames    AllCorrectFrames    AllSuccess    User1    User2    User3    Bias1    Bias2    Bias3    RMSE1    RMSE2    RMSE3    BiasAll     RMSEAll
+    ____________    ______    ______    ________________    __________    _____    _____    _____    _____    _____    _____    _____    _____    _____    ________    _______
+
+        128          -10       100             97              0.97       0.99     0.99     0.99     0.15     0.05     0.08      1.5      0.5      0.8     0.093333    1.0231 
+        128           -5       100            100                 1          1        1        1        0        0        0        0        0        0            0         0 
+        128            0       100            100                 1          1        1        1        0        0        0        0        0        0            0         0 
+        128            5       100            100                 1          1        1        1        0        0        0        0        0        0            0         0 
+        256          -10       100            100                 1          1        1        1        0        0        0        0        0        0            0         0 
+        256           -5       100            100                 1          1        1        1        0        0        0        0        0        0            0         0 
+        256            0       100            100                 1          1        1        1        0        0        0        0        0        0            0         0 
+        256            5       100            100                 1          1        1        1        0        0        0        0        0        0            0         0 
+
+TEST 5 completed. User counts and joint success agree with raw decisions.
+
+TEST 6   Both receivers process exactly the same r
+    PilotSymbols    EbN0dB    Bits     KnownErrors    EstimatedErrors    KnownBER     EstimatedBER    TimingPenalty    AllCorrectFrames    JointBits    JointErrors    ConditionalBER    UserCorrectBits    UserCorrectErrors    UserConditionalBER
+    ____________    ______    _____    ___________    _______________    _________    ____________    _____________    ________________    _________    ___________    ______________    _______________    _________________    __________________
+
+        128          -10      3e+05       98457            98861           0.32819       0.32954        0.0013467             97           2.91e+05        95519           0.32824          2.97e+05              97439                0.32808     
+        128           -5      3e+05       64009            64009           0.21336       0.21336                0            100              3e+05        64009           0.21336             3e+05              64009                0.21336     
+        128            0      3e+05       23925            23925           0.07975       0.07975                0            100              3e+05        23925           0.07975             3e+05              23925                0.07975     
+        128            5      3e+05        1893             1893           0.00631       0.00631                0            100              3e+05         1893           0.00631             3e+05               1893                0.00631     
+        256          -10      3e+05       97827            97827           0.32609       0.32609                0            100              3e+05        97827           0.32609             3e+05              97827                0.32609     
+        256           -5      3e+05       63643            63643           0.21214       0.21214                0            100              3e+05        63643           0.21214             3e+05              63643                0.21214     
+        256            0      3e+05       23635            23635          0.078783      0.078783                0            100              3e+05        23635          0.078783             3e+05              23635               0.078783     
+        256            5      3e+05        1835             1835         0.0061167     0.0061167                0            100              3e+05         1835         0.0061167             3e+05               1835              0.0061167     
+
+TEST 6 completed. Matched decisions verified whenever the relevant delay was correct.
+
+Regression sweep over both carriers and seven distances
+P=128 | 100 trials on each of 14 points | 139920 received chips
+P=256 | 100 trials on each of 14 points | 155792 received chips
+      Band      CarrierMHz    SF     ChipsPerSec    NullLowMHz    NullHighMHz    SpanKHz    MaxChipError    BitErrorsInFirstSymbol
+    ________    __________    ___    ___________    __________    ___________    _______    ____________    ______________________
+
+    "LTE B3"      1842.5        8         8000        1842.5        1842.5          16       4.4409e-16               0           
+    "NR n78"        3500        8         8000          3500          3500          16       1.3323e-15               0           
+    "LTE B3"      1842.5      124     1.24e+05        1842.4        1842.6         248       5.3291e-15               0           
+    "NR n78"        3500      124     1.24e+05        3499.9        3500.1         248       3.9968e-15               0           
+
+Aligned downlink at 1 km
+      Band      SF     EbN0dB     BPSKTheory    AWGNBER     MultipathBER
+    ________    ___    _______    __________    ________    ____________
+
+    "LTE B3"      8     2.8824     0.024376     0.024297      0.095207  
+    "NR n78"      8    -2.6909      0.14976      0.15017       0.20701  
+    "LTE B3"    124     2.8824     0.024376     0.024313      0.098817  
+    "NR n78"    124    -2.6909      0.14976      0.14987       0.21221  
+
+Results saved in <add-on>\Continuous_Results_003
+Exact equality: Walsh = 1
+Exact equality: Hybrid = 1
+Exact equality: rf = 1
+Exact equality: spectra = 1
+Exact equality: rfCheck = 1
+Exact equality: linkBudget = 1
+Exact equality: control = 1
+Exact equality: mobile = 1
+Exact equality: timing = 1
+       Field        Rows    Identical
+    ____________    ____    _________
+
+    "Walsh"           3       true   
+    "Hybrid"          3       true   
+    "rf"              2       true   
+    "spectra"         1       true   
+    "rfCheck"         4       true   
+    "linkBudget"     14       true   
+    "control"         7       true   
+    "mobile"         28       true   
+    "timing"         28       true   
+
+cdma_channel.m
+cdma_check_clean.m
+cdma_detect.m
+cdma_format.m
+cdma_frame_plots.m
+cdma_frame_trials.m
+cdma_receive.m
+cdma_regression.m
+cdma_spread.m
+cdma_transmit.m
+run_cdma_bands.m

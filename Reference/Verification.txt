@@ -1,0 +1,74 @@
+INTEGRATED PROJECT VERIFICATION
+13 December 2026 | MATLAB R2024a on Windows
+
+The individual module runs used the original baseband settings and 100
+frames per point for the hybrid passband and cellular-band studies. The
+quick check also ran from a freshly extracted copy in a different path.
+The full-length modules were exercised individually. The quick check
+exercised the six-module sequence in one call.
+
+  Workflow        MAT   PNG
+  walsh            11    31
+  msequence        15     6
+  gold             13    24
+  hybrid           37    33
+  passband          2     2
+  clean             1     0
+  frames            1     3
+  cellular          2     6
+  quick            26    29
+
+The launcher kept the caller's working directory, search path, random
+state and pre-existing test figure. Results.html links resolved to the
+generated run files and the integrated report. Each run used fresh
+working copies. The distribution starts with an empty Runs directory.
+
+SOURCE INTEGRITY
+
+All 522 files extracted from CDMA Project.zip match their original bytes,
+including 170 MATLAB files. The original passband and cellular programs
+are intact. Source_SHA256.txt lists the digests of all 184 supplied MATLAB
+files in Source. The corrected cellular entry point is separate from
+OriginalBands. The two m-sequence scripts run one directory higher in
+working copies so that they find the transmitter output. The launcher
+creates fresh results folders for the hybrid phases and Gold workflow.
+
+NUMERICAL CHECKS
+
+The following 19 measured or reference arrays matched the archived
+records exactly in the full module runs.
+
+  Walsh / Performance_Analysis_Results.mat
+    BER_overall, BER_per_user, totalBitErrors, BER_theory
+
+  M-sequence / MSequence_Pilot32_EndToEnd_Output.mat
+    payloadBER, acqSuccess, totalBits, totalBitErrors, timingRMSE
+
+  Gold / Gold_Stage12_EndToEnd_Output.mat
+    berAcquiredOverall, berPerfectOverall, acqSuccessAll, bitsAcquired,
+    errorsAcquired
+
+  Hybrid / Phase7_Stage5_EndToEnd_Results.mat
+    perfectBER, estimatedBER, estimatedErrorCount, conditionalErrorCount,
+    allUserAcqSuccess
+
+The Gold length-15 case remains exploratory. The original validation
+flags its preferred-pair correlation check. The report retains this limit.
+
+All rows of hybrid_AWGN.csv matched. Walsh BER and all bit counts also
+matched. The chip noise ratio at 2 dB changed from 0.998741282157646 to
+0.998741282157645, about 1e-15. No displayed report value changed.
+
+The cellular run reproduced all 15 CSV files under Reference/Cellular.
+Its separate comparison with the original saved MATLAB file found exact
+agreement for both code matrices, RF traces, spectra and five tables.
+See Reference/Cellular/regression.csv and the two MATLAB log files.
+
+REPORT AND GUIDE
+
+The Word and PDF copies contain 63 pages. Chapter 9 spans pages 37-52.
+The integrated report contains 29 numbered figures (two diagrams and
+27 plots), 45 numbered tables and 15 equations. The offline guide links
+the 27 source PNGs by exact image digest to the corresponding Word plots.
+All chart selections, next and previous controls and keyboard navigation
+were checked in a browser.

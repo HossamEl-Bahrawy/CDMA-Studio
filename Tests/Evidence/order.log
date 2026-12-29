@@ -1,0 +1,12 @@
+PASS 1 threads, 8 chips, 1842.50 MHz, max delta 0
+PASS 1 threads, 8 chips, 3500.01 MHz, max delta 0
+PASS 1 threads, 124 chips, 1842.50 MHz, max delta 0
+PASS 1 threads, 124 chips, 3500.01 MHz, max delta 0
+PASS 2 threads, 8 chips, 1842.50 MHz, max delta 0
+PASS 2 threads, 8 chips, 3500.01 MHz, max delta 0
+PASS 2 threads, 124 chips, 1842.50 MHz, max delta 0
+PASS 2 threads, 124 chips, 3500.01 MHz, max delta 0
+PASS 6 threads, 8 chips, 1842.50 MHz, max delta 0
+PASS 6 threads, 8 chips, 3500.01 MHz, max delta 0
+PASS 6 threads, 124 chips, 1842.50 MHz, max delta 0
+PASS 6 threads, 124 chips, 3500.01 MHz, max delta 0
