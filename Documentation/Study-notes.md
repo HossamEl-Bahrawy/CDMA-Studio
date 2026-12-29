@@ -18,3 +18,21 @@ The guard is as long as the largest delay in the search. That keeps the last pil
 The [cellular study](../Source/Cellular/run_cdma_bands.m) combines a four-element Walsh row with a 31-chip Gold sequence using a Kronecker product. The three resulting rows have zero pairwise inner products at zero lag. Shifting a row changes the overlap, which is why the receiver has to find the start of each signal before it can separate the users.
 
 A pilot is a known sequence. For each user the receiver searches 25 candidate delays, then chooses the largest absolute correlation. The [replay function](../+studio/replay.m) reconstructs a trial from the saved seed and checks the estimated delays and error counts against the stored records.
+
+## Reproduce frame 14
+
+From the repository root in MATLAB, run the following.
+
+```matlab
+load('Reference/Cellular/Full_Frames.mat','F')
+e = studio.replay(F,128,14,-10);
+disp(e.rows(:,{'User','TrueLag','EstimatedLag','KnownErrors','EstimatedErrors'}))
+```
+
+| User | True delay | Estimated delay | Errors with true delay | Errors with estimated delay |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 0 | 0 | 320 | 320 |
+| 2 | 7 | 12 | 336 | 446 |
+| 3 | 15 | 15 | 320 | 320 |
+
+Across all 100 frames at this setting, the receiver missed user 2 in frame 14, user 1 in frame 18 and user 3 in frame 78. Those three decisions added 110, 119 and 175 errors respectively. The total of 404 matches the difference between 98,861 and 98,457 errors in [ber.csv](../Reference/Cellular/ber.csv).
